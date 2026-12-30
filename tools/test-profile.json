@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "瑞士 2026 托兒補助（伯恩州 FKJV BSG 860.22 雙期 2026-01..07 與 2026-08..12 規則、Art. 54 Abs. 1 按家庭人數乘算扣除、5% 淨財富併入、CHF 7/日最低自付；蘇黎世市 VO KB AS 410.130 10% 超額財富併入、Haushaltsabzug、Beitragsfaktor 與 CHF 12–120/日階梯費率）與聯邦直接稅 DBG Art. 33 Abs. 3 逐孩 CHF 25,800 上限及重返職場淨收益估算之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ch-kita-subvention-2026",
+      "name": "切換伯恩州（2026 上／下半年雙期）或蘇黎世市，輸入所得、財富、家庭結構、幼兒月齡、每週托育日數與日費，以及第二名子女費用與重返職場假設，即時核對補助、自付額、逐孩 CHF 25,800 聯邦扣除與重返職場淨收益",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見每月家長自付額、官方補助、聯邦扣除與 2026 規則集狀態",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "瑞士家長於手機快速估算伯恩／蘇黎世 Kita 補助與自付額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡（scrollH ≤ 800），支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 雙期規則、逐孩扣除上限與匯出明細"
+        }
+      ]
+    }
+  ]
+}

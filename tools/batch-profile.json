@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "CH-KITA-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, 0..1,000,000.00)",
+      "regional": true
+    },
+    "incomeChfValidation": {
+      "kind": "field",
+      "basis": "CH-KITA-FIELD-INCOME: Income accepts CHF 0.00..1,000,000.00 (2 decimals) and retracts on invalid",
+      "regional": true
+    },
+    "wealthChfValidation": {
+      "kind": "field",
+      "basis": "CH-KITA-FIELD-WEALTH: Wealth accepts CHF 0.00..10,000,000.00 (2 decimals) and retracts on invalid",
+      "regional": true
+    },
+    "childAgeMonthsValidation": {
+      "kind": "field",
+      "basis": "CH-KITA-FIELD-AGE: Child age accepts integer 0..167 months (<14 yrs for DBG Art. 33 Abs. 3)",
+      "regional": true
+    },
+    "kitaTariffValidation": {
+      "kind": "field",
+      "basis": "CH-KITA-FIELD-TARIFF: Daily Kita tariff accepts CHF 12.00..500.00 and retracts on invalid",
+      "regional": true
+    },
+    "marginalTaxValidation": {
+      "kind": "field",
+      "basis": "CH-KITA-FIELD-MARGINAL: User-editable marginal tax proxy accepts 0.0..45.0% (1 decimal)",
+      "regional": true
+    },
+    "beP2MinMeBoundary": {
+      "kind": "boundary",
+      "basis": "FKJV P2 (2026-08-01): Full MaxV up to mE CHF 49,000, linear taper above",
+      "regional": true
+    },
+    "beP2MaxMeCliff": {
+      "kind": "boundary",
+      "basis": "FKJV P2 (2026-08-01): Voucher hits CHF 0 at mE >= CHF 170,000",
+      "regional": true
+    },
+    "beP2Infant18mCutoff": {
+      "kind": "boundary",
+      "basis": "FKJV P2 Art. 56: Strict <18m infant CHF 157.50, >=18m pre-KG CHF 105.00, actual KG entry CHF 78.80",
+      "regional": true
+    },
+    "beP1Infant12mCutoff": {
+      "kind": "boundary",
+      "basis": "FKJV P1 Art. 56: Strict <12m infant CHF 150.00, >=12m pre-KG CHF 100.00, actual KG entry CHF 75.00",
+      "regional": true
+    },
+    "beP1ToP2DateSwitch": {
+      "kind": "boundary",
+      "basis": "FKJV 2026-08-01 partial revision: 15-month child switches from P1 toddler CHF 100.00 to P2 infant CHF 157.50",
+      "regional": true
+    },
+    "beMinimalbeitragFloor": {
+      "kind": "boundary",
+      "basis": "FKJV Art. 58: Mandatory CHF 7.00/day Minimalbeitrag caps voucher whenever tariff - MaxV < CHF 7.00",
+      "regional": true
+    },
+    "zhBfZeroToHundredCliff": {
+      "kind": "boundary",
+      "basis": "Stadt Zürich VO KB AS 410.130: BF scales linearly from 0% (CHF 12.00) to 100% (CHF 120.00) over MB 0..100,000",
+      "regional": true
+    },
+    "zhWealthAllowanceCliff": {
+      "kind": "boundary",
+      "basis": "Stadt Zürich VO KB: CHF 50,000 per parent wealth allowance (CHF 100,000 couple), 10% inclusion above",
+      "regional": true
+    },
+    "fedPerChildCapCliff": {
+      "kind": "boundary",
+      "basis": "DBG Art. 33 Abs. 3 (2026): Per-child CHF 25,800 ceiling applies independently to Child 1 and Child 2",
+      "regional": true
+    },
+    "beP1MaxMeCliff": {
+      "kind": "boundary",
+      "basis": "FKJV P1 (2026-01-01..07-31): Voucher hits CHF 0 at mE >= CHF 160,000",
+      "regional": true
+    }
+  }
+}

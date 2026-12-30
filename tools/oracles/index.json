@@ -1,0 +1,1567 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ch-kita-subvention",
+  "cases": [
+    {
+      "id": "be-p2-low-infant-copay-floor",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2",
+        "FKJV-ART54-PER-MEMBER",
+        "FKJV-ART58-MINIMALBEITRAG"
+      ],
+      "derivation": [
+        "N=3 -> FamAbzug 3*3,800=11,400; anrechenbar=48,000+1,000=49,000; mE=37,600<=49,000 -> MaxV 157.50 capped by CHF 7 floor at 130-7=123.00/d; 12d/mo -> voucher 1,476.00, co-pay 84.00/mo (1,008.00/yr)."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "48000.00",
+        "wealthChf": "20000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "10",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "36000.00",
+        "marginalTaxPct": "15.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "familySize": "3",
+        "householdDeductionRappen": "1140000",
+        "assessableIncomeRappen": "3760000",
+        "beMaxVDailyRappen": "15750",
+        "dailySubsidyRappen": "12300",
+        "dailyParentCoPayRappen": "700",
+        "monthlySubsidyRappen": "147600",
+        "monthlyParentCoPayRappen": "8400",
+        "child1AnnualOutOfPocketRappen": "100800",
+        "federalDeductibleAnnualRappen": "100800"
+      }
+    },
+    {
+      "id": "be-p2-exact-minme-49k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2"
+      ],
+      "derivation": [
+        "N=3 -> FamAbzug 11,400; income 60,400, wealth 0 -> mE=49,000 exact -> toddler MaxV 105.00/d (130-105=25.00 >= 7); 12d/mo -> voucher 1,260.00, co-pay 300.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "60400.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "4900000",
+        "dailySubsidyRappen": "10500",
+        "dailyParentCoPayRappen": "2500",
+        "monthlySubsidyRappen": "126000",
+        "monthlyParentCoPayRappen": "30000"
+      }
+    },
+    {
+      "id": "be-p2-mid-exact-50pct-taper",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2",
+        "FKJV-ART54-PER-MEMBER"
+      ],
+      "derivation": [
+        "N=4 -> FamAbzug 4*6,000=24,000; 128,500+5,000-24,000=109,500; (170k-109.5k)/121k=0.50; 105*0.50=52.50/d; 16d/mo -> voucher 840.00, co-pay 1,160.00/mo (13,920.00/yr)."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "128500.00",
+        "wealthChf": "100000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "2",
+        "childAgeMonths": "30",
+        "daysPerWeek": "4",
+        "kitaDailyTariffChf": "125.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "familySize": "4",
+        "householdDeductionRappen": "2400000",
+        "assessableIncomeRappen": "10950000",
+        "dailySubsidyRappen": "5250",
+        "dailyParentCoPayRappen": "7250",
+        "monthlySubsidyRappen": "84000",
+        "monthlyParentCoPayRappen": "116000",
+        "child1AnnualOutOfPocketRappen": "1392000",
+        "federalDeductibleAnnualRappen": "1392000"
+      }
+    },
+    {
+      "id": "be-p2-mid-nonround-91500",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2",
+        "FKJV-ANHANG1"
+      ],
+      "derivation": [
+        "N=4 -> FamAbzug 24,000; 110,500+5,000-24,000=91,500; 105*16*(170,000-91,500)/121,000 = 1680*785/1210 = 1,089.91735... -> 1,089.92/mo; co-pay=2,000.00-1,089.92=910.08/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "110500.00",
+        "wealthChf": "100000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "2",
+        "childAgeMonths": "30",
+        "daysPerWeek": "4",
+        "kitaDailyTariffChf": "125.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "9150000",
+        "monthlyGrossRappen": "200000",
+        "monthlySubsidyRappen": "108992",
+        "monthlyParentCoPayRappen": "91008"
+      }
+    },
+    {
+      "id": "be-p2-high-near-cliff-162400",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2",
+        "FKJV-ANHANG1"
+      ],
+      "derivation": [
+        "N=3 -> FamAbzug 11,400; 168,800+5,000-11,400=162,400; 105*20*(170,000-162,400)/121,000 = 2100*76/1210 = 131.9008... -> 131.90/mo; co-pay=2,600.00-131.90=2,468.10/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "168800.00",
+        "wealthChf": "100000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "16240000",
+        "monthlyGrossRappen": "260000",
+        "monthlySubsidyRappen": "13190",
+        "monthlyParentCoPayRappen": "246810"
+      }
+    },
+    {
+      "id": "be-p2-exact-maxme-170k-cliff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2"
+      ],
+      "derivation": [
+        "N=3 -> FamAbzug 11,400; 176,400+5,000-11,400=170,000 exact -> voucher 0.00; 20d*130=2,600.00/mo (31,200/yr); fed capped at 25,800."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "176400.00",
+        "wealthChf": "100000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "17000000",
+        "monthlySubsidyRappen": "0",
+        "monthlyParentCoPayRappen": "260000",
+        "child1AnnualOutOfPocketRappen": "3120000",
+        "federalDeductibleAnnualRappen": "2580000",
+        "federalExcessAnnualRappen": "540000",
+        "estimatedAnnualTaxSavingRappen": "516000",
+        "rtwNetGainAnnualRappen": "756000"
+      }
+    },
+    {
+      "id": "be-p2-above-maxme-200k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P2"
+      ],
+      "derivation": [
+        "mE=200,000 > 170,000 -> voucher 0.00; 12d*130=1,560.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "211400.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "60000.00",
+        "marginalTaxPct": "25.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "20000000",
+        "monthlySubsidyRappen": "0",
+        "monthlyParentCoPayRappen": "156000"
+      }
+    },
+    {
+      "id": "be-p2-infant-17m-before-cutoff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART31-ART56-18M"
+      ],
+      "derivation": [
+        "P2 infant cutoff is strict <18m: 17 months -> MaxV=157.50/d; tariff 170 -> co-pay 12.50/d; 12d -> voucher 1,890.00, co-pay 150.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "50000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "17",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "170.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "15750",
+        "dailySubsidyRappen": "15750",
+        "dailyParentCoPayRappen": "1250",
+        "monthlySubsidyRappen": "189000",
+        "monthlyParentCoPayRappen": "15000"
+      }
+    },
+    {
+      "id": "be-p2-toddler-18m-at-cutoff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART31-ART56-18M"
+      ],
+      "derivation": [
+        "P2 at exactly 18 months -> toddler MaxV=105.00/d (drops from 157.50); tariff 170 -> co-pay 65.00/d; 12d -> voucher 1,260.00, co-pay 780.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "50000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "18",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "170.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "10500",
+        "dailySubsidyRappen": "10500",
+        "dailyParentCoPayRappen": "6500",
+        "monthlySubsidyRappen": "126000",
+        "monthlyParentCoPayRappen": "78000"
+      }
+    },
+    {
+      "id": "be-p2-toddler-48m-not-in-kg",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART56-PRE-KG"
+      ],
+      "derivation": [
+        "FKJV Art. 56: A 48-month child NOT yet in kindergarten (child1InKindergarten='0') keeps toddler MaxV=CHF 105.00/d (NOT 78.80); 12d -> voucher 1,260.00, co-pay 300.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "50000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "48",
+        "child1InKindergarten": "0",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "10500",
+        "dailySubsidyRappen": "10500",
+        "dailyParentCoPayRappen": "2500",
+        "monthlySubsidyRappen": "126000",
+        "monthlyParentCoPayRappen": "30000"
+      }
+    },
+    {
+      "id": "be-p2-kindergarten-48m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART56-KG-2026-P2"
+      ],
+      "derivation": [
+        "P2 childAgeMonths=48 & child1InKindergarten='1' -> kindergarten MaxV=78.80/d; 12d -> voucher 945.60, co-pay (130-78.80)*12=614.40/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "50000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "48",
+        "child1InKindergarten": "1",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "7880",
+        "dailySubsidyRappen": "7880",
+        "dailyParentCoPayRappen": "5120",
+        "monthlySubsidyRappen": "94560",
+        "monthlyParentCoPayRappen": "61440"
+      }
+    },
+    {
+      "id": "be-p2-single-parent-n2-zero-famabzug",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART54-PER-MEMBER"
+      ],
+      "derivation": [
+        "Single parent + 1 child -> N=2 -> FamAbzug=0; income 109,500 -> mE=109,500 (exact 50% taper) -> 52.50/d; 12d -> voucher 630.00, co-pay 930.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "109500.00",
+        "wealthChf": "0.00",
+        "parentsCount": "1",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "0.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "familySize": "2",
+        "householdDeductionRappen": "0",
+        "assessableIncomeRappen": "10950000",
+        "monthlySubsidyRappen": "63000",
+        "monthlyParentCoPayRappen": "93000"
+      }
+    },
+    {
+      "id": "be-p2-family-n5-35000",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART54-PER-MEMBER"
+      ],
+      "derivation": [
+        "2 parents + 3 children -> N=5 -> FamAbzug 5*7,000=35,000; 144,500-35,000=109,500 (50% taper) -> 52.50/d; 12d -> voucher 630.00."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "144500.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "3",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "familySize": "5",
+        "householdDeductionRappen": "3500000",
+        "assessableIncomeRappen": "10950000",
+        "monthlySubsidyRappen": "63000",
+        "monthlyParentCoPayRappen": "93000"
+      }
+    },
+    {
+      "id": "be-p2-family-n6-46200",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART54-PER-MEMBER"
+      ],
+      "derivation": [
+        "2 parents + 4 children -> N=6 -> FamAbzug 6*7,700=46,200; 155,700-46,200=109,500 (50% taper) -> 52.50/d; 12d -> voucher 630.00."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "155700.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "4",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "familySize": "6",
+        "householdDeductionRappen": "4620000",
+        "assessableIncomeRappen": "10950000",
+        "monthlySubsidyRappen": "63000"
+      }
+    },
+    {
+      "id": "be-p2-family-n7-53900",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART54-PER-MEMBER"
+      ],
+      "derivation": [
+        "2 parents + 5 children -> N=7 -> FamAbzug 7*7,700=53,900; 163,400-53,900=109,500 (50% taper) -> 52.50/d; 12d -> voucher 630.00."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "163400.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "5",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "familySize": "7",
+        "householdDeductionRappen": "5390000",
+        "assessableIncomeRappen": "10950000",
+        "monthlySubsidyRappen": "63000"
+      }
+    },
+    {
+      "id": "be-p2-zero-income-minimalbeitrag",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "FKJV-ART58-MINIMALBEITRAG"
+      ],
+      "derivation": [
+        "Zero income, tariff CHF 100.00 -> toddler MaxV 105.00 capped by CHF 7 floor to 93.00/d; 20d -> voucher 1,860.00, co-pay 140.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "0.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "100.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "0.00",
+        "marginalTaxPct": "0.0",
+        "socialSecurityPct": "0.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "0",
+        "dailySubsidyRappen": "9300",
+        "dailyParentCoPayRappen": "700",
+        "monthlySubsidyRappen": "186000",
+        "monthlyParentCoPayRappen": "14000"
+      }
+    },
+    {
+      "id": "be-p1-mid-exact-50pct-15m-toddler",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p1",
+      "evaluationDate": "2026-05-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P1"
+      ],
+      "derivation": [
+        "P1 (Jan-Jul 2026): N=3 -> FamAbzug 11,400; 112,900-11,400=101,500; (160k-101.5k)/117k=0.50; child 15m >=12m -> P1 toddler MaxV 100.00 -> 50.00/d; 20d -> voucher 1,000.00, co-pay 1,600.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "112900.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "15",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "10150000",
+        "beMaxVDailyRappen": "10000",
+        "dailySubsidyRappen": "5000",
+        "dailyParentCoPayRappen": "8000",
+        "monthlySubsidyRappen": "100000",
+        "monthlyParentCoPayRappen": "160000"
+      }
+    },
+    {
+      "id": "be-p1-infant-11m-before-cutoff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p1",
+      "evaluationDate": "2026-05-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P1"
+      ],
+      "derivation": [
+        "P1 infant cutoff strict <12m: 11 months -> MaxV=150.00/d; tariff 170 -> co-pay 20.00/d; 12d -> voucher 1,800.00, co-pay 240.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "45000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "11",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "170.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "15000",
+        "dailySubsidyRappen": "15000",
+        "monthlySubsidyRappen": "180000",
+        "monthlyParentCoPayRappen": "24000"
+      }
+    },
+    {
+      "id": "be-p1-toddler-12m-at-cutoff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p1",
+      "evaluationDate": "2026-05-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P1"
+      ],
+      "derivation": [
+        "P1 at exactly 12 months -> toddler MaxV=100.00/d (drops from 150.00); tariff 170 -> co-pay 70.00/d; 12d -> voucher 1,200.00, co-pay 840.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "45000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "12",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "170.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "10000",
+        "dailySubsidyRappen": "10000",
+        "monthlySubsidyRappen": "120000",
+        "monthlyParentCoPayRappen": "84000"
+      }
+    },
+    {
+      "id": "be-p1-kindergarten-48m",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p1",
+      "evaluationDate": "2026-05-15",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P1"
+      ],
+      "derivation": [
+        "P1 childAgeMonths=48 & child1InKindergarten='1' -> kindergarten MaxV=75.00/d; 12d -> voucher 900.00, co-pay (130-75)*12=660.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "45000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "48",
+        "child1InKindergarten": "1",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "beMaxVDailyRappen": "7500",
+        "dailySubsidyRappen": "7500",
+        "monthlySubsidyRappen": "90000",
+        "monthlyParentCoPayRappen": "66000"
+      }
+    },
+    {
+      "id": "be-p1-exact-maxme-160k-cliff",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p1",
+      "evaluationDate": "2026-07-31",
+      "sourceRefs": [
+        "CH-BE-FKJV-2026-P1"
+      ],
+      "derivation": [
+        "P1 last day 2026-07-31: N=3 FamAbzug 11,400; income 171,400 -> mE=160,000 exact -> voucher 0.00; 20d*130=2,600.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "171400.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "16000000",
+        "monthlySubsidyRappen": "0",
+        "monthlyParentCoPayRappen": "260000"
+      }
+    },
+    {
+      "id": "zh-mid-50pct-bf-excess-wealth",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-ZH-CITY-VOKB-2026"
+      ],
+      "derivation": [
+        "ZH 2p+1c: wealthAllow=100k, excess 40k*10%=4k; HA=6k+12k+6k=24k; MB=70k+4k-24k=50k -> BF=50%; daily=12+54=66.00, reduction=54.00; 12d -> co-pay 792.00, reduction 648.00/mo (9,504.00/yr)."
+      ],
+      "input": {
+        "jurisdiction": "zurich",
+        "incomeChf": "70000.00",
+        "wealthChf": "140000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "120.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "wealthAdditionRappen": "400000",
+        "householdDeductionRappen": "2400000",
+        "assessableIncomeRappen": "5000000",
+        "zhBfBps": "5000",
+        "dailyParentCoPayRappen": "6600",
+        "dailySubsidyRappen": "5400",
+        "monthlyParentCoPayRappen": "79200",
+        "monthlySubsidyRappen": "64800",
+        "child1AnnualOutOfPocketRappen": "950400",
+        "privateSurchargeDailyRappen": "0"
+      }
+    },
+    {
+      "id": "zh-low-zero-bf-minimaltarif",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-ZH-CITY-VOKB-2026"
+      ],
+      "derivation": [
+        "ZH 2p+1c: income 20k, wealth 50k (<=100k allow -> 0); HA=24k -> MB=0 -> BF=0%; daily=12.00, reduction=108.00; 20d -> co-pay 240.00, reduction 2,160.00/mo."
+      ],
+      "input": {
+        "jurisdiction": "zurich",
+        "incomeChf": "20000.00",
+        "wealthChf": "50000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "10",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "120.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "36000.00",
+        "marginalTaxPct": "10.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "0",
+        "zhBfBps": "0",
+        "dailyParentCoPayRappen": "1200",
+        "dailySubsidyRappen": "10800",
+        "monthlyParentCoPayRappen": "24000",
+        "monthlySubsidyRappen": "216000"
+      }
+    },
+    {
+      "id": "zh-high-100pct-bf-maximaltarif",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-ZH-CITY-VOKB-2026"
+      ],
+      "derivation": [
+        "ZH 2p+1c: income 124k, wealth 100k -> MB=100k exact -> BF=100%; daily=120.00, reduction=0.00; 20d -> co-pay 2,400.00/mo (28,800/yr); fed capped at 25,800."
+      ],
+      "input": {
+        "jurisdiction": "zurich",
+        "incomeChf": "124000.00",
+        "wealthChf": "100000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "120.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "60000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "assessableIncomeRappen": "10000000",
+        "zhBfBps": "10000",
+        "dailyParentCoPayRappen": "12000",
+        "dailySubsidyRappen": "0",
+        "monthlyParentCoPayRappen": "240000",
+        "federalDeductibleAnnualRappen": "2580000",
+        "federalExcessAnnualRappen": "300000"
+      }
+    },
+    {
+      "id": "zh-single-parent-50k-wealth-allow",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-ZH-CITY-VOKB-2026"
+      ],
+      "derivation": [
+        "ZH 1p+1c: wealthAllow=50k, wealth 150k -> excess 100k*10%=10k; HA=6k+6k+6k=18k; MB=83k+10k-18k=75k -> BF=75%; daily=12+81=93.00, reduction=27.00; 16d -> co-pay 1,488.00, reduction 432.00."
+      ],
+      "input": {
+        "jurisdiction": "zurich",
+        "incomeChf": "83000.00",
+        "wealthChf": "150000.00",
+        "parentsCount": "1",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "36",
+        "daysPerWeek": "4",
+        "kitaDailyTariffChf": "120.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "0.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "wealthAdditionRappen": "1000000",
+        "householdDeductionRappen": "1800000",
+        "assessableIncomeRappen": "7500000",
+        "zhBfBps": "7500",
+        "dailyParentCoPayRappen": "9300",
+        "dailySubsidyRappen": "2700",
+        "monthlyParentCoPayRappen": "148800",
+        "monthlySubsidyRappen": "43200"
+      }
+    },
+    {
+      "id": "zh-private-surcharge-separated",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-ZH-CITY-VOKB-2026"
+      ],
+      "derivation": [
+        "ZH tariff input 145.00 > 120.00 contracted max: statutory parent fee stays 66.00/d (BF=50%), privateSurchargeDailyRappen=2500 (CHF 25.00/d) shown separately."
+      ],
+      "input": {
+        "jurisdiction": "zurich",
+        "incomeChf": "70000.00",
+        "wealthChf": "140000.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "12",
+        "daysPerWeek": "3",
+        "kitaDailyTariffChf": "145.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "48000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "dailyParentCoPayRappen": "6600",
+        "dailySubsidyRappen": "5400",
+        "privateSurchargeDailyRappen": "2500"
+      }
+    },
+    {
+      "id": "fed-per-child-cap-unequal-38400-5000",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-FED-DBG-33-3-2026"
+      ],
+      "derivation": [
+        "Per-child cap DBG Art. 33 Abs. 3: Bern unsubsidized 5d/wk * CHF 160/d = C1=38,400/yr + C2=5,000/yr = 43,400 total; D=min(38400,25800)+min(5000,25800)=25,800+5,000=30,800 (NOT 43,400!); excess=12,600; 20% tax saving=6,160; net childcare=37,240; 60k*(1-0.30)=42,000 -> RTW net gain=4,760/yr (396.67/mo)."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "210000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "2",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "160.00",
+        "secondChildAnnualCostChf": "5000.00",
+        "secondEarnerGrossChf": "60000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "child1AnnualOutOfPocketRappen": "3840000",
+        "totalAnnualOutOfPocketRappen": "4340000",
+        "child1FedDeductibleRappen": "2580000",
+        "child2FedDeductibleRappen": "500000",
+        "federalDeductibleAnnualRappen": "3080000",
+        "federalExcessAnnualRappen": "1260000",
+        "estimatedAnnualTaxSavingRappen": "616000",
+        "netAnnualChildcareAfterTaxRappen": "3724000",
+        "incrementalNetSalaryAnnualRappen": "4200000",
+        "rtwNetGainAnnualRappen": "476000",
+        "rtwNetGainMonthlyRappen": "39667"
+      }
+    },
+    {
+      "id": "fed-per-child-cap-both-capped-51600",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-FED-DBG-33-3-2026"
+      ],
+      "derivation": [
+        "Two children both >25,800: C1=31,200, C2=30,000 -> D=25,800+25,800=51,600; excess=5,400+4,200=9,600."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "210000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "2",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "30000.00",
+        "secondEarnerGrossChf": "80000.00",
+        "marginalTaxPct": "25.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "child1FedDeductibleRappen": "2580000",
+        "child2FedDeductibleRappen": "2580000",
+        "federalDeductibleAnnualRappen": "5160000",
+        "federalExcessAnnualRappen": "960000",
+        "estimatedAnnualTaxSavingRappen": "1290000",
+        "netAnnualChildcareAfterTaxRappen": "4830000"
+      }
+    },
+    {
+      "id": "rtw-negative-net-gain",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ch-kita-2026-p2",
+      "evaluationDate": "2026-09-15",
+      "sourceRefs": [
+        "CH-FED-DBG-33-3-2026"
+      ],
+      "derivation": [
+        "Unsubsidized 31,200/yr, tax saving 25,800*20%=5,160 -> net childcare 26,040; 2nd earner gross 30,000 * 70% = 21,000 -> RTW net gain = 21,000 - 26,040 = -5,040/yr (-420.00/mo)."
+      ],
+      "input": {
+        "jurisdiction": "bern",
+        "incomeChf": "210000.00",
+        "wealthChf": "0.00",
+        "parentsCount": "2",
+        "childrenInHousehold": "1",
+        "childAgeMonths": "24",
+        "daysPerWeek": "5",
+        "kitaDailyTariffChf": "130.00",
+        "secondChildAnnualCostChf": "0.00",
+        "secondEarnerGrossChf": "30000.00",
+        "marginalTaxPct": "20.0",
+        "socialSecurityPct": "10.0"
+      },
+      "expected": {
+        "netAnnualChildcareAfterTaxRappen": "2604000",
+        "incrementalNetSalaryAnnualRappen": "2100000",
+        "rtwNetGainAnnualRappen": "-504000",
+        "rtwNetGainMonthlyRappen": "-42000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": "'",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1'000.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "basis": "CH-KITA-AMOUNT: Strict CHF Rappen parser (2 decimals, ungrouped, 0..1,000,000.00)",
+      "extra": [
+        [
+          "128500.00",
+          12850000
+        ],
+        [
+          "48000.50",
+          4800050
+        ],
+        [
+          "128'500.00",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "incomeChfValidation": {
+        "field": "incomeChf",
+        "outputId": "monthlyParentCoPayRappen",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "110000.00",
+          85815
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "12.345",
+            null
+          ]
+        ],
+        "basis": "CH-KITA-FIELD-INCOME: Income accepts CHF 0.00..1,000,000.00 (2 decimals) and retracts on invalid"
+      },
+      "wealthChfValidation": {
+        "field": "wealthChf",
+        "outputId": "monthlyParentCoPayRappen",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "80000.00",
+          85815
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50",
+            null
+          ],
+          [
+            "xyz",
+            null
+          ],
+          [
+            "10000000.01",
+            null
+          ]
+        ],
+        "basis": "CH-KITA-FIELD-WEALTH: Wealth accepts CHF 0.00..10,000,000.00 (2 decimals) and retracts on invalid"
+      },
+      "childAgeMonthsValidation": {
+        "field": "childAgeMonths",
+        "outputId": "beMaxVDailyRappen",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "24",
+          10500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "168",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "CH-KITA-FIELD-AGE: Child age accepts integer 0..167 months (<14 yrs for DBG Art. 33 Abs. 3)"
+      },
+      "kitaTariffValidation": {
+        "field": "kitaDailyTariffChf",
+        "outputId": "monthlyParentCoPayRappen",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "130.00",
+          85815
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "11.99",
+            null
+          ],
+          [
+            "500.01",
+            null
+          ],
+          [
+            "-10",
+            null
+          ]
+        ],
+        "basis": "CH-KITA-FIELD-TARIFF: Daily Kita tariff accepts CHF 12.00..500.00 and retracts on invalid"
+      },
+      "marginalTaxValidation": {
+        "field": "marginalTaxPct",
+        "outputId": "estimatedAnnualTaxSavingRappen",
+        "evaluationDate": "2026-09-15",
+        "valid": [
+          "20.0",
+          205956
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.1",
+            null
+          ],
+          [
+            "45.1",
+            null
+          ],
+          [
+            "abc",
+            null
+          ]
+        ],
+        "basis": "CH-KITA-FIELD-MARGINAL: User-editable marginal tax proxy accepts 0.0..45.0% (1 decimal)"
+      }
+    },
+    "boundaries": {
+      "beP2MinMeBoundary": {
+        "field": "incomeChf",
+        "outputId": "monthlySubsidyRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "59400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          126000
+        ],
+        "at": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "60400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          126000
+        ],
+        "after": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "61400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          124959
+        ],
+        "basis": "FKJV P2 (2026-08-01): Full MaxV up to mE CHF 49,000, linear taper above"
+      },
+      "beP2MaxMeCliff": {
+        "field": "incomeChf",
+        "outputId": "monthlySubsidyRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "180400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          1041
+        ],
+        "at": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "181400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "190000.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          0
+        ],
+        "basis": "FKJV P2 (2026-08-01): Voucher hits CHF 0 at mE >= CHF 170,000"
+      },
+      "beP2Infant18mCutoff": {
+        "field": "childAgeMonths",
+        "outputId": "beMaxVDailyRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "childAgeMonths": "17",
+            "child1InKindergarten": "0"
+          },
+          15750
+        ],
+        "at": [
+          {
+            "childAgeMonths": "18",
+            "child1InKindergarten": "0"
+          },
+          10500
+        ],
+        "after": [
+          {
+            "childAgeMonths": "48",
+            "child1InKindergarten": "1"
+          },
+          7880
+        ],
+        "basis": "FKJV P2 Art. 56: Strict <18m infant CHF 157.50, >=18m pre-KG CHF 105.00, actual KG entry CHF 78.80"
+      },
+      "beP1Infant12mCutoff": {
+        "field": "childAgeMonths",
+        "outputId": "beMaxVDailyRappen",
+        "evaluationDate": "2026-05-15",
+        "before": [
+          {
+            "childAgeMonths": "11",
+            "child1InKindergarten": "0"
+          },
+          15000
+        ],
+        "at": [
+          {
+            "childAgeMonths": "12",
+            "child1InKindergarten": "0"
+          },
+          10000
+        ],
+        "after": [
+          {
+            "childAgeMonths": "48",
+            "child1InKindergarten": "1"
+          },
+          7500
+        ],
+        "basis": "FKJV P1 Art. 56: Strict <12m infant CHF 150.00, >=12m pre-KG CHF 100.00, actual KG entry CHF 75.00"
+      },
+      "beP1ToP2DateSwitch": {
+        "field": "incomeChf",
+        "outputId": "beMaxVDailyRappen",
+        "evaluationDate": "2026-08-01",
+        "before": [
+          {
+            "childAgeMonths": "15",
+            "evaluationDate": "2026-07-31"
+          },
+          10000
+        ],
+        "at": [
+          {
+            "childAgeMonths": "15",
+            "evaluationDate": "2026-08-01"
+          },
+          15750
+        ],
+        "after": [
+          {
+            "childAgeMonths": "15",
+            "evaluationDate": "2026-12-31"
+          },
+          15750
+        ],
+        "basis": "FKJV 2026-08-01 partial revision: 15-month child switches from P1 toddler CHF 100.00 to P2 infant CHF 157.50"
+      },
+      "beMinimalbeitragFloor": {
+        "field": "kitaDailyTariffChf",
+        "outputId": "dailyParentCoPayRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "40000.00",
+            "wealthChf": "0.00",
+            "childAgeMonths": "24",
+            "kitaDailyTariffChf": "111.00"
+          },
+          700
+        ],
+        "at": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "40000.00",
+            "wealthChf": "0.00",
+            "childAgeMonths": "24",
+            "kitaDailyTariffChf": "112.00"
+          },
+          700
+        ],
+        "after": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "40000.00",
+            "wealthChf": "0.00",
+            "childAgeMonths": "24",
+            "kitaDailyTariffChf": "115.00"
+          },
+          1000
+        ],
+        "basis": "FKJV Art. 58: Mandatory CHF 7.00/day Minimalbeitrag caps voucher whenever tariff - MaxV < CHF 7.00"
+      },
+      "zhBfZeroToHundredCliff": {
+        "field": "incomeChf",
+        "outputId": "dailyParentCoPayRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "jurisdiction": "zurich",
+            "incomeChf": "24000.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1"
+          },
+          1200
+        ],
+        "at": [
+          {
+            "jurisdiction": "zurich",
+            "incomeChf": "74000.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1"
+          },
+          6600
+        ],
+        "after": [
+          {
+            "jurisdiction": "zurich",
+            "incomeChf": "124000.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1"
+          },
+          12000
+        ],
+        "basis": "Stadt Zürich VO KB AS 410.130: BF scales linearly from 0% (CHF 12.00) to 100% (CHF 120.00) over MB 0..100,000"
+      },
+      "zhWealthAllowanceCliff": {
+        "field": "wealthChf",
+        "outputId": "wealthAdditionRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "jurisdiction": "zurich",
+            "wealthChf": "90000.00",
+            "parentsCount": "2"
+          },
+          0
+        ],
+        "at": [
+          {
+            "jurisdiction": "zurich",
+            "wealthChf": "100000.00",
+            "parentsCount": "2"
+          },
+          0
+        ],
+        "after": [
+          {
+            "jurisdiction": "zurich",
+            "wealthChf": "120000.00",
+            "parentsCount": "2"
+          },
+          200000
+        ],
+        "basis": "Stadt Zürich VO KB: CHF 50,000 per parent wealth allowance (CHF 100,000 couple), 10% inclusion above"
+      },
+      "fedPerChildCapCliff": {
+        "field": "secondChildAnnualCostChf",
+        "outputId": "federalDeductibleAnnualRappen",
+        "evaluationDate": "2026-09-15",
+        "before": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "210000.00",
+            "wealthChf": "0.00",
+            "daysPerWeek": "5",
+            "kitaDailyTariffChf": "160.00",
+            "secondChildAnnualCostChf": "5000.00"
+          },
+          3080000
+        ],
+        "at": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "210000.00",
+            "wealthChf": "0.00",
+            "daysPerWeek": "5",
+            "kitaDailyTariffChf": "160.00",
+            "secondChildAnnualCostChf": "25800.00"
+          },
+          5160000
+        ],
+        "after": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "210000.00",
+            "wealthChf": "0.00",
+            "daysPerWeek": "5",
+            "kitaDailyTariffChf": "160.00",
+            "secondChildAnnualCostChf": "35000.00"
+          },
+          5160000
+        ],
+        "basis": "DBG Art. 33 Abs. 3 (2026): Per-child CHF 25,800 ceiling applies independently to Child 1 and Child 2"
+      },
+      "beP1MaxMeCliff": {
+        "field": "incomeChf",
+        "outputId": "monthlySubsidyRappen",
+        "evaluationDate": "2026-05-15",
+        "before": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "170400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          1026
+        ],
+        "at": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "171400.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "jurisdiction": "bern",
+            "incomeChf": "180000.00",
+            "wealthChf": "0.00",
+            "parentsCount": "2",
+            "childrenInHousehold": "1",
+            "childAgeMonths": "24",
+            "daysPerWeek": "3",
+            "kitaDailyTariffChf": "130.00"
+          },
+          0
+        ],
+        "basis": "FKJV P1 (2026-01-01..07-31): Voucher hits CHF 0 at mE >= CHF 160,000"
+      }
+    }
+  }
+}

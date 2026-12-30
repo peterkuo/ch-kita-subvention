@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="de-CH" data-region="CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Schweiz 2026 Kita-Subvention &amp; Betreuungsgutscheine (Kanton Bern FKJV BSG 860.22 P1 Jan–Jul &amp; P2 Aug–Dez; Stadt Zürich VO KB AS 410.130) + Bundessteuer-Abzug DBG Art. 33 Abs. 3 (CHF 25'800/Kind) 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kita-Subvention &amp; Betreuungsgutscheine 2026 (CH)">
+  <meta property="og:description" content="100% offline Schweizer Kita-Rechner 2026: Kanton Bern (FKJV P1 &amp; P2, Familienabzug Art. 54, CHF 7 Minimalbeitrag), Stadt Zürich (VO KB Beitragsfaktor CHF 12–120) &amp; Bund DBG Art. 33 Abs. 3 CHF 25'800/Kind.">
+  <title>Kita-Subvention &amp; Betreuungsgutscheine 2026 (CH)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="CH">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7v10M7 12h10"/></svg>
+          <strong id="appTitle" data-text="appTitle">Kita-Subvention Schweiz</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">CH · BE / ZH · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hilfe &amp; Einstellungen" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Regelstand 2026 (Kanton Bern FKJV P1 Jan–Jul &amp; P2 Aug–Dez; Stadt Zürich VO KB; Bund DBG Art. 33 Abs. 3 CHF 25'800/Kind). Bitte 2027-Anpassungen auf fedlex.admin.ch / be.ch / stadt-zuerich.ch prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Gespeicherte Einstellungen waren beschädigt oder neuer. Standardwerte wurden wiederhergestellt.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Gespeicherte Daten löschen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Bitte Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Bereiche">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Ergebnis</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Eingaben</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Eltern-Eigenanteil pro Monat (Kind 1, vor Steuerabzug)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">—</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroParentOut" dir="ltr">—</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">—</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGrossLabel">Brutto-Kitakosten / Monat</span>
+            <div class="bar-track"><span id="barGrossFill" class="bar-fill" style="width:0%"></span></div>
+            <strong id="barGrossVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barSubLabel">Subvention / Tarifreduktion</span>
+            <div class="bar-track"><span id="barSubFill" class="bar-fill is-winner" style="width:0%"></span></div>
+            <strong id="barSubVal" class="bar-val num accent-text" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTaxLabel">Gesch. Steuerersparnis / Mt.</span>
+            <div class="bar-track"><span id="barTaxFill" class="bar-fill is-info" style="width:0%"></span></div>
+            <strong id="barTaxVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Netto nach Steuer (Kind 1 + Kind 2)</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net" style="width:0%"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">—</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDailyLabel">Tagestarif Eltern</span>
+            <strong id="dailyParentOut" class="num" dir="ltr">—</strong>
+            <small id="dailyParentSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiSubLabel">Subvention / Monat</span>
+            <strong id="monthlySubOut" class="num accent-text" dir="ltr">—</strong>
+            <small id="monthlySubSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiFedLabel">Bund-Abzug DBG (12-Mt.-Konstant)</span>
+            <strong id="fedDeductOut" class="num" dir="ltr">—</strong>
+            <small id="fedDeductSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiRtwLabel">Nettogewinn Erwerb (12-Mt.-Annahme)</span>
+            <strong id="rtwGainOut" class="num" dir="ltr">—</strong>
+            <small id="rtwGainSub" class="cell-sub num" dir="ltr">—</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="detailTitle">Gesetzliche Herleitung &amp; 2026-Übersicht</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Aktive Regelset-ID</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="detailAssessLabel">Massgebendes Einkommen / Betrag</td>
+                <td id="detailAssessOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="detailDeductLabel">Vermögensanteil &amp; Familien-/Haushaltsabzug</td>
+                <td id="detailDeductOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="detailFedLabel">DBG Art. 33 Abs. 3 (12-Mt.-Projektion, ≤25'800/Kind)</td>
+                <td id="detailFedOut" class="num" dir="ltr">—</td>
+              </tr>
+              <tr>
+                <td data-text="detailSplitLabel">Kalenderjahr-Referenz 2026 (BE: 7 Mt. P1 + 5 Mt. P2)</td>
+                <td id="detailSplitOut" class="num" dir="ltr">—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="zhSurchargeOut" class="surcharge-note" hidden></p>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="shareBtn" type="button" class="btn-primary" data-text="shareBtn">Teilen</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="btn-toggle" aria-pressed="false" data-text="shareIncludeScenario">Szenario-Zusammenfassung anhängen</button>
+          <button id="copySummaryBtn" type="button" class="btn-secondary" data-text="copySummary">Zusammenfassung kopieren</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV exportieren</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Drucken</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputTitle">Haushalt, Betreuung &amp; Erwerb</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Zurücksetzen</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Beispiele">
+          <button id="presetBernMidBtn" type="button" class="chip-btn is-active" data-text="presetBernMid">BE Mittel</button>
+          <button id="presetBernLowBtn" type="button" class="chip-btn" data-text="presetBernLow">BE Baby</button>
+          <button id="presetZurichMidBtn" type="button" class="chip-btn" data-text="presetZurichMid">ZH Mittel</button>
+          <button id="presetTwoChildBtn" type="button" class="chip-btn" data-text="presetTwoChild">2-Kind-Cap</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="jurisdictionLabel">Modell / Standort</span>
+            <select id="jurisdictionIn">
+              <option value="bern" selected data-text="jurBern">Kanton Bern (FKJV / kiBon)</option>
+              <option value="zurich" data-text="jurZurich">Stadt Zürich (VO KB)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="periodLabel">2026-Regelperiode (BE)</span>
+            <select id="rulePeriodIn">
+              <option value="p2" selected data-text="periodP2">Aug–Dez 2026 (P2: 49k–170k)</option>
+              <option value="p1" data-text="periodP1">Jan–Jul 2026 (P1: 43k–160k)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span id="incomeLabelEl" data-text="incomeLabel">Einkommen / Jahr (CHF)</span>
+            <input id="incomeIn" type="text" inputmode="decimal" autocomplete="off" value="128500.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span id="wealthLabelEl" data-text="wealthLabel">Vermögen (CHF)</span>
+            <input id="wealthIn" type="text" inputmode="decimal" autocomplete="off" value="100000.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="parentsLabel">Elternteile im Haushalt</span>
+            <select id="parentsIn">
+              <option value="2" selected data-text="parentsTwo">2 Elternteile (Paar)</option>
+              <option value="1" data-text="parentsOne">1 Elternteil (Alleinerziehend)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="childrenLabel">Kinder im Haushalt</span>
+            <select id="childrenIn">
+              <option value="1" data-text="child1">1 Kind</option>
+              <option value="2" selected data-text="child2">2 Kinder</option>
+              <option value="3" data-text="child3">3 Kinder</option>
+              <option value="4" data-text="child4">4 Kinder</option>
+              <option value="5" data-text="child5">5 Kinder</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="ageLabel">Alter Kind 1 (Monate, 0–167)</span>
+            <input id="ageMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="30" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="daysLabel">Betreuungstage / Woche</span>
+            <select id="daysPerWeekIn">
+              <option value="1" data-text="days1">1 Tag (20% · 4 T./Mt.)</option>
+              <option value="2" data-text="days2">2 Tage (40% · 8 T./Mt.)</option>
+              <option value="3" data-text="days3">3 Tage (60% · 12 T./Mt.)</option>
+              <option value="4" selected data-text="days4">4 Tage (80% · 16 T./Mt.)</option>
+              <option value="5" data-text="days5">5 Tage (100% · 20 T./Mt.)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="tariffLabel">Kita-Tagestarif (CHF/Tag)</span>
+            <input id="tariffIn" type="text" inputmode="decimal" autocomplete="off" value="125.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="kgLabel">Kind 1 im Kindergarten (BE Art. 56)</span>
+            <select id="kgIn">
+              <option value="0" selected data-text="kgNo">Nein (Vorschule / Kita)</option>
+              <option value="1" data-text="kgYes">Ja (ab Kindergarteneintritt)</option>
+            </select>
+          </label>
+
+          <div class="sub-section-title" data-text="taxRtwSummary">Bundessteuer-Abzug (2. Kind) &amp; Wiedereinstieg (Annahmen)</div>
+
+          <label class="field">
+            <span data-text="secondChildLabel">2. Kind Kita-Kosten / Jahr (CHF)</span>
+            <input id="secondChildIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="secondEarnerLabel">Zusatzeinkommen Brutto / Jahr (CHF)</span>
+            <input id="secondEarnerIn" type="text" inputmode="decimal" autocomplete="off" value="48000.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="marginalTaxLabel">Grenzsteuersatz-Annahme (%)</span>
+            <input id="marginalTaxIn" type="text" inputmode="decimal" autocomplete="off" value="20.0" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="socialSecLabel">Sozialabgaben-Annahme (%)</span>
+            <input id="socialSecIn" type="text" inputmode="decimal" autocomplete="off" value="10.0" dir="ltr">
+          </label>
+        </div>
+
+        <p class="legal-note" data-text="eligibilityNote">Anspruchsvoraussetzungen: BE FKJV Art. 38 erfordert mind. 120% (Vorschule) / 140% (ab KG) Pensum bei Paaren bzw. 20% / 40% bei Alleinerziehenden. ZH VO KB erfordert SBU-Bestätigung vor Eintritt (keine Rückwirkung).</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="guideHeading">
+    <div class="dialog-head">
+      <strong id="guideHeading" data-text="helpTitle">Hilfe, Datenschutz &amp; Rechtsgrundlagen</strong>
+      <button id="close" type="button" class="icon-btn" aria-label="Schliessen">×</button>
+    </div>
+    <div class="dialog-body">
+      <div class="lang-row">
+        <label for="language" data-text="languageLabel">Sprache</label>
+        <select id="language" aria-label="Sprache"></select>
+      </div>
+      <section class="pref-box">
+        <label class="optin-row">
+          <input id="saveInputsOptIn" type="checkbox">
+          <span data-text="storageOptInLabel">Eingaben lokal in diesem Browser merken (Opt-in)</span>
+        </label>
+        <p class="muted small-text" data-text="privacyNote">100% offline. Keine Serverübertragung. Ohne ausdrückliches Opt-in werden keine Daten gespeichert.</p>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearStorageBtn">Gespeicherte Daten löschen</button>
+      </section>
+      <section>
+        <h3 data-text="sourcesTitle">Offizielle Rechtsgrundlagen (2026)</h3>
+        <p data-text="sourcesText">Bund: DBG Art. 33 Abs. 3 (SR 642.11) &amp; ESTV VKP (CHF 25'800/Kind &lt;14 J.; 2027 CHF 25'900 nicht angewendet). Kanton Bern: FKJV (BSG 860.22, Art. 31, 38, 51–58 &amp; Anhang 1). Stadt Zürich: VO KB (AS 410.130) &amp; Beitragsreglement.</p>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateNow">Nach Update suchen</button>
+        <p data-text="browserUpdates">Im Browser werden Updates beim Neuladen geladen. In der installierten App prüft der Button manuell.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="ch-kita-subvention.html" data-text="downloadOffline">Offline-HTML herunterladen</a>
+        <p data-text="downloadHelp">Einzeldatei für dauerhafte Offline-Nutzung ohne Internetverbindung.</p>
+        <details id="versions">
+          <summary>Versionsverlauf</summary>
+          <p id="versionNotice" role="status" hidden></p>
+          <p><bdi id="activeVersion" dir="ltr"></bdi></p>
+          <ul id="pastVersions"></ul>
+          <button id="allVersions" type="button" hidden>Alle Versionen</button>
+        </details>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">More apps by TaiOne ↗</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ch-kita-subvention&amp;lang=de-CH" target="_blank" rel="noopener noreferrer">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT</a>
+      </section>
+    </div>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
