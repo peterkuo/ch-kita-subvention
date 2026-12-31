@@ -111,7 +111,8 @@ const messages = {
     perDay: '/Tag',
     perMonth: '/Mt.',
     perYear: '/Jahr',
-    bfLabel: 'Beitragsfaktor'
+    bfLabel: 'Beitragsfaktor',
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
   },
   en: {
     name: 'English',
@@ -223,7 +224,8 @@ const messages = {
     perDay: '/day',
     perMonth: '/mo',
     perYear: '/yr',
-    bfLabel: 'Contribution factor'
+    bfLabel: 'Contribution factor',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
