@@ -902,6 +902,7 @@ main {
         <p data-text="sourcesText">Bund: DBG Art. 33 Abs. 3 (SR 642.11) &amp; ESTV VKP (CHF 25'800/Kind &lt;14 J.; 2027 CHF 25'900 nicht angewendet). Kanton Bern: FKJV (BSG 860.22, Art. 31, 38, 51–58 &amp; Anhang 1). Stadt Zürich: VO KB (AS 410.130) &amp; Beitragsreglement.</p>
       </section>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <section class="dialog-footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">More apps by TaiOne ↗</a>
@@ -934,7 +935,7 @@ SOFTWARE.</pre></details>
   </dialog>
   <div id="toast" popover="manual" role="status" aria-live="polite"></div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
@@ -1051,7 +1052,8 @@ const messages = {
     perMonth: '/Mt.',
     perYear: '/Jahr',
     bfLabel: 'Beitragsfaktor',
-    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst."
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    shareApp: "Diese App teilen"
   },
   en: {
     name: 'English',
@@ -1164,7 +1166,8 @@ const messages = {
     perMonth: '/mo',
     perYear: '/yr',
     bfLabel: 'Contribution factor',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -10172,6 +10175,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
